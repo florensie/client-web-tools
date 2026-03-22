@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "client-web-tools",
+	"version": "${version}",
+	"name": "Client Web Tools",
+	"description": "Web server providing tools for interacting with the Minecraft client.",
+	"authors": [
+		"Florens"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/client-web-tools",
+		"sources": "https://github.com/florensie/client-web-tools"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"client": [
+			"be.florens.ClientWebToolsClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "client-web-tools.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~1.21.8",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

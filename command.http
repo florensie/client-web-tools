@@ -1,0 +1,7 @@
+### Send test command
+POST http://localhost:25580/api/execute
+Content-Type: application/text
+
+kill @s
+
+###

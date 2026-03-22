@@ -1,0 +1,59 @@
+plugins {
+	id("net.fabricmc.fabric-loom-remap")
+	`maven-publish`
+}
+
+version = providers.gradleProperty("mod_version").get()
+group = providers.gradleProperty("maven_group").get()
+
+base {
+	archivesName = providers.gradleProperty("archives_base_name")
+}
+
+repositories {
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		register("client-web-tools") {
+			sourceSet(sourceSets.getByName("client"))
+		}
+	}
+}
+
+dependencies {
+	minecraft("com.mojang:minecraft:${providers.gradleProperty("minecraft_version").get()}")
+	mappings(loom.officialMojangMappings())
+	modImplementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
+
+	modImplementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
+
+	modImplementation(include("io.javalin:javalin:7.1.0") {})
+}
+
+tasks.processResources {
+	inputs.property("version", version)
+
+	filesMatching("fabric.mod.json") {
+		expand("version" to version)
+	}
+}
+
+tasks.withType<JavaCompile>().configureEach {
+	options.release = 21
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.jar {
+	inputs.property("archivesName", base.archivesName)
+
+	from("LICENSE") {
+		rename { "${it}_${base.archivesName.get()}" }
+	}
+}
