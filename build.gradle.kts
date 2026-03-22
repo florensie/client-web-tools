@@ -29,6 +29,14 @@ dependencies {
 	modImplementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
 
 	modImplementation(include("io.javalin:javalin:7.1.0") {})
+	include("jakarta.servlet:jakarta.servlet-api:6.0.0")
+	include("org.eclipse.jetty:jetty-server:12.1.6")
+	include("org.eclipse.jetty:jetty-http:12.1.6")
+	include("org.eclipse.jetty:jetty-io:12.1.6")
+	include("org.eclipse.jetty:jetty-session:12.1.6")
+	include("org.eclipse.jetty:jetty-security:12.1.6")
+	include("org.eclipse.jetty:jetty-util:12.1.6")
+	include("org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.6")
 }
 
 tasks.processResources {
