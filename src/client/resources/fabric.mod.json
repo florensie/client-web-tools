@@ -19,16 +19,9 @@
 			"be.florens.ClientWebToolsClient"
 		]
 	},
-	"mixins": [
-		{
-			"config": "client-web-tools.client.mixins.json",
-			"environment": "client"
-		}
-	],
 	"depends": {
 		"fabricloader": ">=0.18.4",
 		"minecraft": "~1.21.8",
-		"java": ">=21",
-		"fabric-api": "*"
+		"java": ">=21"
 	}
 }
