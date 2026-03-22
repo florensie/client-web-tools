@@ -11,7 +11,7 @@
 		"homepage": "https://modrinth.com/mod/client-web-tools",
 		"sources": "https://github.com/florensie/client-web-tools"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/icon.png",
 	"environment": "*",
 	"entrypoints": {
