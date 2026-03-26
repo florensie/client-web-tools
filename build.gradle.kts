@@ -28,6 +28,9 @@ dependencies {
 	mappings(loom.officialMojangMappings())
 	modImplementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
 
+	// Required for kotlin stdlib only
+	modRuntimeOnly("net.fabricmc:fabric-language-kotlin:1.13.9+kotlin.2.3.10")
+
 	modImplementation(include("io.javalin:javalin:7.1.0") {})
 	include("jakarta.servlet:jakarta.servlet-api:6.0.0")
 	include("org.eclipse.jetty:jetty-server:12.1.6")
